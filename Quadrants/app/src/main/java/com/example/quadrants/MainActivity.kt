@@ -29,6 +29,14 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
+fun QuadrantCard(
+    title: String,
+    description: String,
+    backgroundColor: Any, //placeholder
+    modifier: Modifier = modifier
+){
+    // TODO: implement
+}
 fun MainPage(modifier: Modifier = Modifier) {
 
 }

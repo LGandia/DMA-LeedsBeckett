@@ -12,6 +12,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.quadrants.ui.theme.QuadrantsTheme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +42,10 @@ fun QuadrantCard(
     // TODO: implement
 }
 fun MainPage(modifier: Modifier = Modifier) {
-
+    Column{
+        Row{ }
+        Row{ }
+    }
 }
 
 

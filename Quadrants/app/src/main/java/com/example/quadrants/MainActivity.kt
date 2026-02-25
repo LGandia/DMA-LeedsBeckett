@@ -43,7 +43,20 @@ fun QuadrantCard(
 }
 fun MainPage(modifier: Modifier = Modifier) {
     Column{
-        Row{ }
+        Row{
+            QuadrantCard(
+                title = "Text composable",
+                description = "Displays text and follows the recommended Material Design guidelines.",
+                backgroundColor = Color(0xFFEADDFF),
+                modifier = Modifier
+            )
+            QuadrantCard(
+                title = "Image composiable",
+                description = "Creates a composable that lays out and draws a given Painter class object.",
+                backgroundColor = Color(0xFFD0BCFF),
+                modifier = Modifier
+            )
+        }
         Row{ }
     }
 }

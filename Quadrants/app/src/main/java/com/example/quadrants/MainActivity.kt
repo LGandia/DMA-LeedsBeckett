@@ -31,16 +31,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
 @Composable
-fun QuadrantCard(
-    title: String,
-    description: String,
-    backgroundColor: Color,
-    modifier: Modifier = modifier
-){
-    // TODO: implement
-}
 fun MainPage(modifier: Modifier = Modifier) {
     Column{
         Row{
@@ -60,8 +51,15 @@ fun MainPage(modifier: Modifier = Modifier) {
         Row{ }
     }
 }
-
-
+@Composable
+fun QuadrantCard(
+    title: String,
+    description: String,
+    backgroundColor: Color,
+    modifier: Modifier = Modifier
+){
+    // TODO: implement
+}
 
 @Preview(showBackground = true)
 @Composable

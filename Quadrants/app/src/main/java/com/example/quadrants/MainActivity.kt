@@ -12,6 +12,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.quadrants.ui.theme.QuadrantsTheme
 
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,6 +44,9 @@ fun Quadrant(title:String, message:String, modifier: Modifier = Modifier) {
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant("title","message")
+        Quadrant(
+            title = stringResource(R.string.first_title),
+            message = stringResource(R.string.first_description)
+        )
     }
 }

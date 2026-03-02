@@ -54,10 +54,10 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
-                title = TODO(),
-                message = TODO(),
-                backgroundColour = TODO(),
-                modifier = TODO(),
+                title = stringResource(R.string.second_title),
+                message = stringResource(R.string.second_description),
+                backgroundColour = colorResource(R.color.quadrant_2_bg),
+                modifier = Modifier.weight(1f),
             )
         }
         Row(modifier = Modifier.weight(1f)) { }

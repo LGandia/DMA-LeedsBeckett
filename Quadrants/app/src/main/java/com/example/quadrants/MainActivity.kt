@@ -86,10 +86,6 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant(
-            title = stringResource(R.string.first_title),
-            message = stringResource(R.string.first_description),
-            backgroundColour = colorResource(R.color.quadrant_1_bg)
-        )
+        QuadrantsScreen()
     }
 }

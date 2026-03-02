@@ -46,7 +46,20 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
-        Row(modifier = Modifier.weight(1f)) { }
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = TODO(),
+                message = TODO(),
+                backgroundColour = TODO(),
+                modifier = TODO(),
+            )
+            Quadrant(
+                title = TODO(),
+                message = TODO(),
+                backgroundColour = TODO(),
+                modifier = TODO(),
+            )
+        }
         Row(modifier = Modifier.weight(1f)) { }
     }
 }

@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +41,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+}
+@Composable
+fun QuadrantsScreen(modifier: Modifier = Modifier){
+    Column(modifier = modifier.fillMaxSize()){
+        Row(modifier = Modifier.weight(1f)) { }
+        Row(modifier = Modifier.weight(1f)) { }
     }
 }
 @Composable

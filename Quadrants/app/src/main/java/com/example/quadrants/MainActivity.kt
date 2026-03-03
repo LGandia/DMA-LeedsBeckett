@@ -29,16 +29,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             QuadrantsTheme {
                 // A surface container using the 'background' color from the theme
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
-                ) {
-                    Quadrant(
-                        title = stringResource(R.string.first_title),
-                        message = stringResource(R.string.first_description),
-                        backgroundColour = colorResource(R.color.quadrant_1_bg)
-                    )
-                }
+                QuadrantsScreen()
             }
         }
     }

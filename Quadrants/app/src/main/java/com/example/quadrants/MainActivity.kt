@@ -121,7 +121,7 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
     }
 }
 @Composable
-fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Modifier = Modifier) {
+fun Quadrant(title:String, message:String, backgroundColour: Color,imageRes: Int, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,

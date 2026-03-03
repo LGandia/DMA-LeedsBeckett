@@ -85,7 +85,57 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
     }
 }
 */
-
+@Composable
+fun QuadrantsScreen(modifier: Modifier = Modifier){
+    Column(modifier = modifier.fillMaxSize()){
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColour = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f),
+            )
+            Quadrant(
+                title = stringResource(R.string.second_title),
+                message = stringResource(R.string.second_description),
+                backgroundColour = colorResource(R.color.quadrant_2_bg),
+                modifier = Modifier.weight(1f),
+            )
+        }
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = stringResource(R.string.third_title),
+                message = stringResource(R.string.third_description),
+                backgroundColour = colorResource(R.color.quadrant_3_bg),
+                modifier = Modifier.weight(1f),
+            )
+            Quadrant(
+                title = stringResource(R.string.fourth_title),
+                message = stringResource(R.string.fourth_description),
+                backgroundColour = colorResource(R.color.quadrant_4_bg),
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+@Composable
+fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Modifier = Modifier) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .fillMaxSize()
+            .background(backgroundColour)
+            .padding(16.dp)
+    ) {
+        Text(
+            text = title,
+        )
+        Text(
+            text = message,
+        )
+    }
+}
 @Preview(showBackground = true)
 @Composable
 fun QuadrantsPreview() {

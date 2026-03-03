@@ -19,6 +19,7 @@ import com.example.quadrants.ui.theme.QuadrantsTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -68,10 +69,10 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
-                title = TODO(),
-                message = TODO(),
-                backgroundColour = TODO(),
-                modifier = TODO()
+                title = stringResource(R.string.fourth_title),
+                message = stringResource(R.string.fourth_description),
+                backgroundColour = colorResource(R.color.quadrant_4_bg),
+                modifier = Modifier.weight(1f),
             )
         }
     }

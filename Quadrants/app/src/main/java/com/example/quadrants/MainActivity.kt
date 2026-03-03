@@ -92,12 +92,14 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
+                imageRes = TODO(),
                 title = stringResource(R.string.first_title),
                 message = stringResource(R.string.first_description),
                 backgroundColour = colorResource(R.color.quadrant_1_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
+                imageRes = TODO(),
                 title = stringResource(R.string.second_title),
                 message = stringResource(R.string.second_description),
                 backgroundColour = colorResource(R.color.quadrant_2_bg),
@@ -106,12 +108,14 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
         }
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
+                imageRes = TODO(),
                 title = stringResource(R.string.third_title),
                 message = stringResource(R.string.third_description),
                 backgroundColour = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
+                imageRes = TODO(),
                 title = stringResource(R.string.fourth_title),
                 message = stringResource(R.string.fourth_description),
                 backgroundColour = colorResource(R.color.quadrant_4_bg),

@@ -83,8 +83,8 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
             .background(backgroundColour)
+            .padding(16.dp)
     ) {
         Text(
             text = title,

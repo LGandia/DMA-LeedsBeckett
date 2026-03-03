@@ -12,9 +12,9 @@ the /images folder in the top-level repo.\
 
 ### Quadrants ###
 
-| **First Part ${\color{green}-- completed}$** |    **Extension ${\color{green}-- todo}$**    |
-|:--------------------------------------------:|:--------------------------------------------:|
-| ![quadrant part 1](./images/MyQuadrants.png) | ![quadrant part 2](./images/placeholder.jpg) |
+| **First Part ${\color{blue}-- completed}$** |     **Extension ${\color{blue}-- completed}$**      |
+|:-------------------------------------------:|:---------------------------------------------------:|
+| ![quadrant part 1](images/my-quadrants.png) | ![quadrant part 2](./images/my-quadrants-flags.png) |
 
 ---
 ### Woof ###

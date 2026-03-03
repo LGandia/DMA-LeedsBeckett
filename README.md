@@ -17,7 +17,7 @@ Such sources might include software tools, internet tutorials/references, AI.
 |   Android Studio IDE    |   https://developer.android.com/studio   |
 | Android API Documention |  https://developer.android.com/reference   |
 |  Codelabs Compose Labs  | https://developer.android.com/courses/android-basics-compose/course |
-|                         |     |
+|  Stack Overflow - Fix gradle dependency | https://stackoverflow.com/questions/38442901/gradles-dependency-cache-may-be-corrupt-this-sometimes-occurs-after-a-network |
 |                         |          |
 |                         |       |
 |                         |   |

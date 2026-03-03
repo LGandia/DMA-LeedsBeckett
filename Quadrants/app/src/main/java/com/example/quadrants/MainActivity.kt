@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+/*
 @Composable
 fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
@@ -83,6 +84,7 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
         )
     }
 }
+*/
 
 @Preview(showBackground = true)
 @Composable

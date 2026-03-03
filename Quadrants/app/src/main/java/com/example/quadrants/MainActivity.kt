@@ -92,14 +92,14 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
-                imageRes = R.drawable.Flag_USA,
+                imageRes = R.drawable.flag_usa,
                 title = "United States of America",
                 message = "Flag of United States of America",
                 backgroundColour = colorResource(R.color.quadrant_1_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
-                imageRes = R.drawable.Flag_Japan,
+                imageRes = R.drawable.flag_japan,
                 title = "Japan",
                 message = "Flag of Japan",
                 backgroundColour = colorResource(R.color.quadrant_2_bg),
@@ -108,14 +108,14 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
         }
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
-                imageRes = R.drawable.Flag_Spain,
+                imageRes = R.drawable.flag_spain,
                 title = "Spain",
                 message = "Flag of Spain",
                 backgroundColour = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
-                imageRes = R.drawable.Flag_Canada,
+                imageRes = R.drawable.flag_canada,
                 title = "Canada",
                 message = "Flag of Canada",
                 backgroundColour = colorResource(R.color.quadrant_4_bg),

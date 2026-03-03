@@ -60,7 +60,20 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(modifier = Modifier.weight(1f)) { }
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = TODO(),
+                message = TODO(),
+                backgroundColour = TODO(),
+                modifier = TODO()
+            )
+            Quadrant(
+                title = TODO(),
+                message = TODO(),
+                backgroundColour = TODO(),
+                modifier = TODO()
+            )
+        }
     }
 }
 @Composable

@@ -148,9 +148,17 @@ fun DogInformation(
 @Preview
 @Composable
 fun WoofPreview() {
-    WoofTheme(darkTheme = false) {
+    WoofTheme() {
         Surface {
             WoofApp()
         }
+    }
+}
+
+@Preview
+@Composable
+fun WoofDarkThemePreview(){
+    WoofTheme(darkTheme = true) {
+        WoofApp()
     }
 }

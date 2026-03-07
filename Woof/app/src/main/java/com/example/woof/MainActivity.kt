@@ -38,6 +38,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -72,7 +73,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WoofTopAppBar(modifier: Modifier = Modifier){
     CenterAlignedTopAppBar(
-        title = {Row() {
+        title = {Row(verticalAlignment = Alignment.CenterVertically) {
             Image(
                 modifier = Modifier
                     .size(dimensionResource(R.dimen.image_size))
@@ -185,7 +186,7 @@ fun DogInformation(
 @Preview
 @Composable
 fun WoofPreview() {
-    WoofTheme() {
+    WoofTheme {
         Surface {
             WoofApp()
         }

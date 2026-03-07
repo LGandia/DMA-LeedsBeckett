@@ -34,6 +34,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,9 +89,13 @@ fun WoofTopAppBar(modifier: Modifier = Modifier){
  */
 @Composable
 fun WoofApp() {
-    LazyColumn {
-        items(dogs) {
-            DogItem(dog = it, modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)))
+    Scaffold(
+        topBar = { WoofTopAppBar() }
+    ) { it ->
+        LazyColumn (contentPadding = it) {
+            items(dogs) {
+                DogItem(dog = it, modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)))
+            }
         }
     }
 }

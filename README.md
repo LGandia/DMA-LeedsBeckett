@@ -20,7 +20,8 @@ Such sources might include software tools, internet tutorials/references, AI.
 |     Stack Overflow - Fix gradle dependency error     | https://stackoverflow.com/questions/38442901/gradles-dependency-cache-may-be-corrupt-this-sometimes-occurs-after-a-network |
 |         Add composable images Android studio         |                https://developer.android.com/codelabs/basic-android-kotlin-compose-add-images?authuser=2#2                 |
 | Copilot AI - fix imported files not being recognised |                                 https://copilot.microsoft.com/shares/oxqFm2N9HpPkJxnCtqGU9                                 |
-|                                                      |                                                                                                                            |
+|              Gemini - fix colour scheme              |                                        https://gemini.google.com/share/10e2225a8496                                        |
+|                     Google Fonts                     |                                            https://fonts.google.com/?authuser=2                                            |
 |                                                      |                                                                                                                            |
 
 You also confirm that you have read and understood the regulations relating to academic misconduct.
@@ -65,18 +66,18 @@ The assignment brief lists the expected deadlines and breaks the exercises into 
 
 ### FIRST SET
 
-|   **FOLDER**   | **ANDROID CONCEPT** | **URL** |
-|:--------------:|:-------------------:|:---------------------------:|
-| Quadrants |    Compose Layouts   |https://developer.android.com/codelabs/basic-android-kotlin-compose-composables-practice-problems#0|
-|   Woof    |  Material Themes    |https://developer.android.com/codelabs/basic-android-kotlin-compose-material-theming#0|
-|   Affirmations    | Compose ListView     |https://developer.android.com/codelabs/basic-android-kotlin-compose-training-add-scrollable-list#0|
-|    Cupcake     | Compose Navigation  |https://developer.android.com/codelabs/basic-android-kotlin-compose-navigation#0|
+|  **FOLDER**  | **ANDROID CONCEPT** |                                               **URL**                                               |
+|:------------:|:-------------------:|:---------------------------------------------------------------------------------------------------:|
+|  Quadrants   |   Compose Layouts   | https://developer.android.com/codelabs/basic-android-kotlin-compose-composables-practice-problems#0 |
+|     Woof     |   Material Themes   |       https://developer.android.com/codelabs/basic-android-kotlin-compose-material-theming#0        |
+| Affirmations |  Compose ListView   | https://developer.android.com/codelabs/basic-android-kotlin-compose-training-add-scrollable-list#0  |
+|   Cupcake    | Compose Navigation  |          https://developer.android.com/codelabs/basic-android-kotlin-compose-navigation#0           |
 
 ### Student Application
 
-|   **FOLDER**   | **ANDROID CONCEPT** | 
-|:--------------:|:-------------------:|
-|    Student Application     | All previous + working with json, serialization, ROOM ORM, ViewModel, Flow|
+|     **FOLDER**      |                            **ANDROID CONCEPT**                             | 
+|:-------------------:|:--------------------------------------------------------------------------:|
+| Student Application | All previous + working with json, serialization, ROOM ORM, ViewModel, Flow |
  
 
 

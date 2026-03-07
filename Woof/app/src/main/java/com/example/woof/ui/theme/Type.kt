@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import com.example.woof.R
 
 // Set of Material typography styles to start with
+/*
 
 val AbrilFatface = FontFamily(
     Font(R.font.abril_fatface_regular),
@@ -52,6 +53,39 @@ val Typography = Typography(
     ),
     bodyLarge = TextStyle(
         fontFamily = Montserrat,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp
+    )
+)*/
+
+// EXTENSION
+val UnifrakturMaguntia = FontFamily(
+    Font(R.font.unifraktur_maguntia_regular),
+)
+
+val Caveat = FontFamily(
+    Font(R.font.caveat_regular),
+    Font(R.font.caveat_bold, FontWeight.Bold),
+)
+
+val Typography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = UnifrakturMaguntia,
+        fontWeight = FontWeight.Normal,
+        fontSize = 36.sp
+    ),
+    displayMedium = TextStyle(
+        fontFamily = Caveat,
+        fontWeight = FontWeight.Bold,
+        fontSize = 20.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = Caveat,
+        fontWeight = FontWeight.Bold,
+        fontSize = 14.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = Caveat,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp
     )

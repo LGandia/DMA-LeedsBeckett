@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.example.affirmations.data.Datasource
 import com.example.affirmations.model.Affirmation
 import com.example.affirmations.ui.theme.AffirmationsTheme
@@ -98,7 +99,32 @@ fun AffirmationsList(
         }
     }
 }
-
+@Composable
+fun AffirmationDialog (affirmation: Affirmation){
+    Dialog(onDismissRequest = {/*TODO: Add dismissal of dialog*/}){
+        Card(
+            modifier = Modifier
+                .padding(24.dp)
+                .fillMaxWidth()
+        ) {
+            Column{
+                Image(
+                    painter = painterResource(affirmation.imageResourceId),
+                    contentDescription = stringResource(affirmation.stringResourceId),
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .height(194.dp),
+                    contentScale = ContentScale.Crop,
+                )
+                Text(
+                    text = stringResource(affirmation.stringResourceId),
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+            }
+        }
+    }
+}
 @Preview(showBackground = true,
     showSystemUi = true,
     name = "My Preview")

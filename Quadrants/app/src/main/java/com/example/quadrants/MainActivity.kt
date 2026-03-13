@@ -95,15 +95,15 @@ fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
                 imageRes = R.drawable.flag_usa,
-                title = "United States of America",
-                message = "Flag of United States of America",
+                title = stringResource(R.string.usa_title),
+                message = stringResource(R.string.usa_description),
                 backgroundColour = colorResource(R.color.quadrant_1_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
                 imageRes = R.drawable.flag_japan,
-                title = "Japan",
-                message = "Flag of Japan",
+                title = stringResource(R.string.japan_title),
+                message = stringResource(R.string.japan_description),
                 backgroundColour = colorResource(R.color.quadrant_2_bg),
                 modifier = Modifier.weight(1f),
             )
@@ -111,15 +111,15 @@ fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
                 imageRes = R.drawable.flag_spain,
-                title = "Spain",
-                message = "Flag of Spain",
+                title = stringResource(R.string.spain_title),
+                message = stringResource(R.string.spain_description),
                 backgroundColour = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
                 imageRes = R.drawable.flag_canada,
-                title = "Canada",
-                message = "Flag of Canada",
+                title = stringResource(R.string.canada_title),
+                message = stringResource(R.string.canada_description),
                 backgroundColour = colorResource(R.color.quadrant_4_bg),
                 modifier = Modifier.weight(1f),
             )

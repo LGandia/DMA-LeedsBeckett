@@ -1,9 +1,11 @@
 package com.example.affirmations
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -72,12 +75,25 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier){
 }
 
 @Composable
-fun AffirmationsList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
+fun AffirmationsList(
+    affirmationList: List<Affirmation>,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+
     LazyColumn(modifier = modifier) {
         items(affirmationList) { affirmation ->
             AffirmationCard(
                 affirmation = affirmation,
-                modifier = Modifier.padding(8.dp)
+                modifier = Modifier
+                    .padding(8.dp)
+                    .clickable{
+                        Toast.makeText(
+                            context,
+                            context.getString(affirmation.stringResourceId),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
             )
         }
     }

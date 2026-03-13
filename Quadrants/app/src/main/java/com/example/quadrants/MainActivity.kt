@@ -30,11 +30,12 @@ class MainActivity : ComponentActivity() {
             QuadrantsTheme {
                 // A surface container using the 'background' color from the theme
                 QuadrantsScreen()
+                //QuadrantsScreenFlags()
             }
         }
     }
 }
-/*
+
 @Composable
 fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
@@ -86,9 +87,10 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
         )
     }
 }
-*/
+
+
 @Composable
-fun QuadrantsScreen(modifier: Modifier = Modifier){
+fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
         Row(modifier = Modifier.weight(1f)) {
             Quadrant(
@@ -124,6 +126,7 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
         }
     }
 }
+
 @Composable
 fun Quadrant(title:String, message:String, backgroundColour: Color,imageRes: Int, modifier: Modifier = Modifier) {
     Column(
@@ -152,5 +155,13 @@ fun Quadrant(title:String, message:String, backgroundColour: Color,imageRes: Int
 fun QuadrantsPreview() {
     QuadrantsTheme {
         QuadrantsScreen()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun QuadrantsPreviewFlags() {
+    QuadrantsTheme {
+        QuadrantsScreenFlags()
     }
 }

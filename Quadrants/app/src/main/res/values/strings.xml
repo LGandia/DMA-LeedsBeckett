@@ -10,4 +10,13 @@
     <string name="fourth_title">Column composable</string>
     <string name="fourth_description">A layout composable that places its children in a vertical sequence.</string>
 
+    <string name="usa_title">United States of America</string>
+    <string name="usa_description">Flag of United States of America</string>
+    <string name="japan_title">Japan</string>
+    <string name="japan_description">Flag of Japan</string>
+    <string name="spain_title">Spain</string>
+    <string name="spain_description">Flag of Spain</string>
+    <string name="canada_title">Canada</string>
+    <string name="canada_description">Flag of Canada</string>
+
 </resources>

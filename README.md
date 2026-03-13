@@ -23,7 +23,7 @@ Such sources might include software tools, internet tutorials/references, AI.
 |              Gemini - fix colour scheme              |                                        https://gemini.google.com/share/10e2225a8496                                        |
 |                     Google Fonts                     |                                            https://fonts.google.com/?authuser=2                                            |
 |        Graphite - How to delete a git commit         |                                   https://graphite.com/guides/how-to-delete-a-git-commit                                   |
-
+|            Android Modifier Documentation            |                                 https://developer.android.com/develop/ui/compose/modifiers                                 |
 You also confirm that you have read and understood the regulations relating to academic misconduct.
 
 ---

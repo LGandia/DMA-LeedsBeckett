@@ -18,6 +18,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -49,10 +53,22 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AffirmationsApp() {
-    AffirmationsList(
-        affirmationList = Datasource().loadAffirmations()
-    )
+    var selectedAffirmation by remember { mutableStateOf<Affirmation?>(null) }
+
+    Surface(modifier = Modifier.fillMaxSize()) {
+        AffirmationsList(
+            affirmationList = Datasource().loadAffirmations(),
+            onItemClick = { affirmation ->
+                selectedAffirmation = affirmation
+            }
+        )
+
+        if (selectedAffirmation != null) {
+            AffirmationDialog(affirmation = selectedAffirmation!!)
+        }
+    }
 }
+
 
 @Composable
 fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier){
@@ -79,6 +95,7 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier){
 fun AffirmationsList(
     affirmationList: List<Affirmation>,
     modifier: Modifier = Modifier,
+    onItemClick: (Affirmation) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -94,6 +111,8 @@ fun AffirmationsList(
                             context.getString(affirmation.stringResourceId),
                             Toast.LENGTH_SHORT
                         ).show()
+
+                        onItemClick(affirmation)
                     }
             )
         }

@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -53,18 +54,24 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AffirmationsApp() {
-    var selectedAffirmation by remember { mutableStateOf<Affirmation?>(null) }
+    var selectedId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val selectedAffirmation = selectedId?.let{id->
+        Datasource().loadAffirmations().firstOrNull { it.stringResourceId == id}
+    }
 
     Surface(modifier = Modifier.fillMaxSize()) {
         AffirmationsList(
             affirmationList = Datasource().loadAffirmations(),
             onItemClick = { affirmation ->
-                selectedAffirmation = affirmation
+                selectedId = affirmation.stringResourceId
             }
         )
 
         if (selectedAffirmation != null) {
-            AffirmationDialog(affirmation = selectedAffirmation!!)
+            AffirmationDialog(
+                affirmation = selectedAffirmation,
+                onDismiss = {selectedId = null}
+            )
         }
     }
 }
@@ -108,7 +115,7 @@ fun AffirmationsList(
                     .clickable{
                         Toast.makeText(
                             context,
-                            context.getString(affirmation.stringResourceId),
+                            context.resources.getString(affirmation.stringResourceId),
                             Toast.LENGTH_SHORT
                         ).show()
 
@@ -119,8 +126,11 @@ fun AffirmationsList(
     }
 }
 @Composable
-fun AffirmationDialog (affirmation: Affirmation){
-    Dialog(onDismissRequest = {/*TODO: Add dismissal of dialog*/}){
+fun AffirmationDialog (
+    affirmation: Affirmation,
+    onDismiss: () -> Unit
+){
+    Dialog(onDismissRequest = onDismiss){
         Card(
             modifier = Modifier
                 .padding(24.dp)
@@ -131,7 +141,7 @@ fun AffirmationDialog (affirmation: Affirmation){
                     painter = painterResource(affirmation.imageResourceId),
                     contentDescription = stringResource(affirmation.stringResourceId),
                     modifier = Modifier
-                        .padding(16.dp)
+                        .fillMaxWidth()
                         .height(194.dp),
                     contentScale = ContentScale.Crop,
                 )

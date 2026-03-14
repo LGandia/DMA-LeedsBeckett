@@ -33,9 +33,9 @@ the /images folder in the top-level repo.\
 
 ### Affirmations ###
 
-|     **First Part ${\color{green}-- todo}$**     |     **Extension ${\color{green}-- todo}$**      |
-|:-----------------------------------------------:|:-----------------------------------------------:|
-| ![affirmation part 1](./images/placeholder.jpg) | ![affirmation part 2](./images/placeholder.jpg) |
+|    **First Part ${\color{blue}-- completed}$**     |          **Extension ${\color{blue}-- completed}$**          |
+|:--------------------------------------------------:|:------------------------------------------------------------:|
+| ![affirmation part 1](./images/my-affirmation.png) | ![affirmation part 2](./images/my-affirmation-extension.png) |
 
 
 ---

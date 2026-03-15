@@ -124,12 +124,11 @@ fun CupcakeApp(
                 )
             }
             composable(route = CupcakeScreen.Flavor.name){
-                val context = LocalContext.current
                 SelectOptionScreen(
                     subtotal = uiState.price,
                     onNextButtonClicked = {navController.navigate(CupcakeScreen.Pickup.name)},
                     onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController)},
-                    options = DataSource.flavors.map { id -> context.resources.getString(id) },
+                    options = DataSource.flavors.map { id -> stringResource(id) },
                     onSelectionChanged = { viewModel.setFlavor(it)},
                     modifier = Modifier.fillMaxHeight(),
                 )

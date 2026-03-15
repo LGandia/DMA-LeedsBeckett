@@ -15,7 +15,7 @@ Such sources might include software tools, internet tutorials/references, AI.
 |                      **Title**                       |                                                       **Link / Ref**                                                       |
 |:----------------------------------------------------:|:--------------------------------------------------------------------------------------------------------------------------:|
 |                  Android Studio IDE                  |                                            https://developer.android.com/studio                                            |
-|               Android API Documention                |                                          https://developer.android.com/reference                                           |
+|              Android API Documentation               |                                          https://developer.android.com/reference                                           |
 |                Codelabs Compose Labs                 |                            https://developer.android.com/courses/android-basics-compose/course                             |
 |     Stack Overflow - Fix gradle dependency error     | https://stackoverflow.com/questions/38442901/gradles-dependency-cache-may-be-corrupt-this-sometimes-occurs-after-a-network |
 |         Add composable images Android studio         |                https://developer.android.com/codelabs/basic-android-kotlin-compose-add-images?authuser=2#2                 |

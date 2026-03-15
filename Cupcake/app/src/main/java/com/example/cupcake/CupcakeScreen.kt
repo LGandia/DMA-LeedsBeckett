@@ -92,13 +92,13 @@ fun CupcakeApp(
     navController: NavHostController = rememberNavController()
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val CurrentScreen = CupcakeScreen.valueOf(
+    val currentScreen = CupcakeScreen.valueOf(
         backStackEntry?.destination?.route?: CupcakeScreen.Start.name
     )
     Scaffold(
         topBar = {
             CupcakeAppBar(
-                currentScreen = CurrentScreen,
+                currentScreen = currentScreen,
                 canNavigateBack = false,
                 navigateUp = { navController.navigateUp() },
             )
@@ -139,6 +139,8 @@ fun CupcakeApp(
                     subtotal = uiState.price,
                     options = uiState.pickupOptions,
                     onSelectionChanged = { viewModel.setDate(it) },
+                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Summary.name)},
+                    onCancelButtonClicked = {cancelOrderAndNavigateToStart(viewModel,navController)},
                     modifier = Modifier.fillMaxHeight()
                 )
             }

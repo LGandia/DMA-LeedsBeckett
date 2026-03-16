@@ -140,7 +140,7 @@ fun CupcakeApp(
                     options = DataSource.toppings.map { id -> stringResource(id) },
                     onSelectionChanged = { viewModel.setTopping(it) },
                     onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController) },
-                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup) },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
                     modifier = Modifier.fillMaxHeight(),
                 )
             }

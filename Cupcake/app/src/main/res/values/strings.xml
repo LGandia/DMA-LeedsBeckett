@@ -40,6 +40,7 @@
     <string name="order_details">Quantity: %1$s \nFlavor: %2$s \nPickup date: %3$s \nTotal: %4$s \n\nThank you!</string>
     <string name="back_button">Back</string>
     <string name="choose_topping">Choose Topping</string>
+    <string name="plain">Plain</string>
     <string name="cherry">Cherry</string>
     <string name="powdered_sugar">Powdered Sugar</string>
     <string name="sprinkles">Sprinkles</string>

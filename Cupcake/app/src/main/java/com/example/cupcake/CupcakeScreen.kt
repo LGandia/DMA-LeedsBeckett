@@ -127,7 +127,7 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Flavor.name){
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Pickup.name)},
+                    onNextButtonClicked = {navController.navigate(CupcakeScreen.Topping.name)},
                     onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController)},
                     options = DataSource.flavors.map { id -> stringResource(id) },
                     onSelectionChanged = { viewModel.setFlavor(it)},
@@ -136,12 +136,12 @@ fun CupcakeApp(
             }
             composable (route = CupcakeScreen.Topping.name){
                 SelectOptionScreen(
-                    subtotal = TODO(),
-                    options = TODO(),
-                    onSelectionChanged = TODO(),
-                    onCancelButtonClicked = TODO(),
-                    onNextButtonClicked = TODO(),
-                    modifier = TODO()
+                    subtotal = uiState.price,
+                    options = DataSource.toppings.map { id -> stringResource(id) },
+                    onSelectionChanged = { viewModel.setTopping(it) },
+                    onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController) },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup) },
+                    modifier = Modifier.fillMaxHeight(),
                 )
             }
             composable (route = CupcakeScreen.Pickup.name){

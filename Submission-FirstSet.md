@@ -48,8 +48,8 @@ the /images folder in the top-level repo.\
 
 
 
-|    **Extension 1 ${\color{green}-- todo}$**    |    **Extension 2 ${\color{green}-- todo}$**     | **Extension 3 ${\color{green}-- todo}$**    |    **Extension 4 ${\color{green}-- todo}$**     | **Extension 5 ${\color{green}-- todo}$**     |
-|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:| :---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/placeholder.jpg) | ![cupcake part 1 - 2](./images/placeholder.jpg) | ![cupcake part 1 - 3](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) |
+|        **Extension 1 ${\color{blue}-- completed}$**        |        **Extension 2 ${\color{blue}-- completed}$**        |        **Extension 3 ${\color{blue}-- completed}$**        |        **Extension 4 ${\color{blue}-- completed}$**        |        **Extension 5 ${\color{blue}-- completed}$**        |
+|:----------------------------------------------------------:|:----------------------------------------------------------:|:----------------------------------------------------------:|:----------------------------------------------------------:|:----------------------------------------------------------:|
+| ![cupcake part 1 - 1](./images/my-cupcake-extension-1.png) | ![cupcake part 1 - 2](./images/my-cupcake-extension-2.png) | ![cupcake part 1 - 3](./images/my-cupcake-extension-3.png) | ![cupcake part 1 - 4](./images/my-cupcake-extension-4.png) | ![cupcake part 1 - 4](./images/my-cupcake-extension-5.png) |
 
 ---

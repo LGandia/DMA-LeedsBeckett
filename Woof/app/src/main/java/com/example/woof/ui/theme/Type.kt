@@ -1,4 +1,4 @@
-package com.example.ui.theme
+package com.example.woof.ui.theme
 
 import com.example.woof.R
 import androidx.compose.material3.Typography

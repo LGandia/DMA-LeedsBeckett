@@ -72,7 +72,7 @@ class OrderViewModel : ViewModel() {
      */
     fun setTopping(desiredTopping: String) {
         _uiState.update { currentState ->
-            currentState.copy(flavor = desiredTopping)
+            currentState.copy(topping = desiredTopping)
         }
     }
 

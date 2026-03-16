@@ -32,19 +32,18 @@ private const val PRICE_PER_CUPCAKE = 2.00
 /** Additional cost for same day pickup of an order */
 private const val PRICE_FOR_SAME_DAY_PICKUP = 3.00
 
-/** Price for a each topping */
-private val toppingPrices = mapOf(
-    "Plain" to 0.00,
-    "Cherry" to 0.30,
-    "Powdered Sugar" to 0.30,
-    "Sprinkles" to 0.50
-)
 /**
  * [OrderViewModel] holds information about a cupcake order in terms of quantity, flavor, and
  * pickup date. It also knows how to calculate the total price based on these order details.
  */
 class OrderViewModel : ViewModel() {
-
+    /** Price for a each topping */
+    private val toppingPrices = mapOf(
+        "Plain" to 0.00,
+        "Cherry" to 0.30,
+        "Powdered Sugar" to 0.30,
+        "Sprinkles" to 0.50
+    )
     /**
      * Cupcake state for this order
      */
@@ -83,6 +82,19 @@ class OrderViewModel : ViewModel() {
                 topping = desiredTopping,
                 price = calculatePrice(topping = desiredTopping)
             )
+        }
+    }
+
+    /**
+     * Returns the [name] of toppings of cupcakes formatted in this order's state.
+     * This is in the format of desiredTopping - %price per cupcake
+     */
+    fun getFormattedToppingLabel(name: String): String {
+        val price = toppingPrices[name] ?: 0.0
+        return if (price == 0.0) {
+            name
+        } else {
+            "$name - $${String.format("%.2f", price)} per cupcake"
         }
     }
 

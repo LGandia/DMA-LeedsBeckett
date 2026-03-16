@@ -32,6 +32,13 @@ private const val PRICE_PER_CUPCAKE = 2.00
 /** Additional cost for same day pickup of an order */
 private const val PRICE_FOR_SAME_DAY_PICKUP = 3.00
 
+/** Price for a each topping */
+private val toppingPrices = mapOf(
+    "Plain" to 0.00,
+    "Cherry" to 0.30,
+    "Powdered Sugar" to 0.30,
+    "Sprinkles" to 0.50
+)
 /**
  * [OrderViewModel] holds information about a cupcake order in terms of quantity, flavor, and
  * pickup date. It also knows how to calculate the total price based on these order details.
@@ -72,7 +79,10 @@ class OrderViewModel : ViewModel() {
      */
     fun setTopping(desiredTopping: String) {
         _uiState.update { currentState ->
-            currentState.copy(topping = desiredTopping)
+            currentState.copy(
+                topping = desiredTopping,
+                price = calculatePrice(topping = desiredTopping)
+            )
         }
     }
 
@@ -100,9 +110,13 @@ class OrderViewModel : ViewModel() {
      */
     private fun calculatePrice(
         quantity: Int = _uiState.value.quantity,
-        pickupDate: String = _uiState.value.date
+        pickupDate: String = _uiState.value.date,
+        topping: String = _uiState.value.topping
     ): String {
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
+        // Add topping cost per cupcake
+        val toppingCost = toppingPrices[topping] ?: 0.0
+        calculatedPrice = quantity * toppingCost
         // If the user selected the first option (today) for pickup, add the surcharge
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP

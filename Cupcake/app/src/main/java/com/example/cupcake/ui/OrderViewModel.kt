@@ -128,7 +128,7 @@ class OrderViewModel : ViewModel() {
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
         // Add topping cost per cupcake
         val toppingCost = toppingPrices[topping] ?: 0.0
-        calculatedPrice = quantity * toppingCost
+        calculatedPrice += quantity * toppingCost
         // If the user selected the first option (today) for pickup, add the surcharge
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP

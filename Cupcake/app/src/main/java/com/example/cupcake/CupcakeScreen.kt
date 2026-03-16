@@ -134,6 +134,16 @@ fun CupcakeApp(
                     modifier = Modifier.fillMaxHeight(),
                 )
             }
+            composable (route = CupcakeScreen.Topping.name){
+                SelectOptionScreen(
+                    subtotal = TODO(),
+                    options = TODO(),
+                    onSelectionChanged = TODO(),
+                    onCancelButtonClicked = TODO(),
+                    onNextButtonClicked = TODO(),
+                    modifier = TODO()
+                )
+            }
             composable (route = CupcakeScreen.Pickup.name){
                 SelectOptionScreen(
                     subtotal = uiState.price,

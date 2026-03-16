@@ -134,11 +134,14 @@ fun CupcakeApp(
                     modifier = Modifier.fillMaxHeight(),
                 )
             }
-            composable (route = CupcakeScreen.Topping.name){
+            composable(route = CupcakeScreen.Topping.name) {
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    options = DataSource.toppings.map { id -> stringResource(id) },
-                    onSelectionChanged = { viewModel.setTopping(it) },
+                    options = DataSource.toppings.map { id ->
+                        val name = stringResource(id)
+                        viewModel.getFormattedToppingLabel(name)
+                    } ,
+                    onSelectionChanged = { selected -> viewModel.setTopping(selected.substringBefore(" -")) },
                     onCancelButtonClicked = { cancelOrderAndNavigateToStart(viewModel, navController) },
                     onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
                     modifier = Modifier.fillMaxHeight(),

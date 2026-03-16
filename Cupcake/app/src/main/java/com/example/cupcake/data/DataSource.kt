@@ -18,6 +18,12 @@ package com.example.cupcake.data
 import com.example.cupcake.R
 
 object DataSource {
+    val toppings = listOf(
+        R.string.plain,
+        R.string.cherry,
+        R.string.powdered_sugar,
+        R.string.sprinkles,
+    )
     val flavors = listOf(
         R.string.vanilla,
         R.string.chocolate,

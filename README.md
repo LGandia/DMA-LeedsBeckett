@@ -26,6 +26,7 @@ Such sources might include software tools, internet tutorials/references, AI.
 |            Android Modifier Documentation            |                                 https://developer.android.com/develop/ui/compose/modifiers                                 |
 |         Android Codelabs toast documentation         |                         https://developer.android.com/guide/topics/ui/notifiers/toasts?authuser=2                          |
 |              RememberSave documentation              |                                   https://developer.android.com/develop/ui/compose/state                                   |
+|               Material 3 Theme builder               |                                            https://m3.material.io/theme-builder                                            |
 You also confirm that you have read and understood the regulations relating to academic misconduct.
 
 ---

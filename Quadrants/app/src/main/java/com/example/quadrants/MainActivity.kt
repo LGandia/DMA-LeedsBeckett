@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -29,8 +30,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             QuadrantsTheme {
                 // A surface container using the 'background' color from the theme
-                QuadrantsScreen()
-                //QuadrantsScreenFlags()
+                //QuadrantsScreen()
+                QuadrantsScreenFlags()
             }
         }
     }
@@ -68,7 +69,7 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
             )
         }
     }
-}*/
+}
 @Composable
 fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Modifier = Modifier) {
     Column(
@@ -87,7 +88,7 @@ fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Mo
         )
     }
 }
-
+*/
 
 @Composable
 fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
@@ -140,6 +141,7 @@ fun Quadrant(title:String, /*message:String,*/ backgroundColour: Color,imageRes:
         )
         Text(
             text = title,
+            fontWeight = FontWeight.Bold,
         )/*
         Text(
             text = message,

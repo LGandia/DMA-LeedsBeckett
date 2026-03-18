@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
+/*
 @Composable
 fun QuadrantsScreen(modifier: Modifier = Modifier){
     Column(modifier = modifier.fillMaxSize()){
@@ -68,7 +68,7 @@ fun QuadrantsScreen(modifier: Modifier = Modifier){
             )
         }
     }
-}
+}*/
 @Composable
 fun Quadrant(title:String, message:String, backgroundColour: Color, modifier: Modifier = Modifier) {
     Column(
@@ -144,12 +144,13 @@ fun Quadrant(title:String, message:String, backgroundColour: Color,imageRes: Int
         )
         Text(
             text = title,
-        )
+        )/*
         Text(
             text = message,
-        )
+        )*/
     }
 }
+/*
 @Preview(showBackground = true)
 @Composable
 fun QuadrantsPreview() {
@@ -157,7 +158,7 @@ fun QuadrantsPreview() {
         QuadrantsScreen()
     }
 }
-
+*/
 @Preview(showBackground = true)
 @Composable
 fun QuadrantsPreviewFlags() {

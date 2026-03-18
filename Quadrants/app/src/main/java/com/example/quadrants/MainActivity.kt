@@ -96,14 +96,12 @@ fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
             Quadrant(
                 imageRes = R.drawable.flag_usa,
                 title = stringResource(R.string.usa_title),
-                message = stringResource(R.string.usa_description),
                 backgroundColour = colorResource(R.color.quadrant_1_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
                 imageRes = R.drawable.flag_japan,
                 title = stringResource(R.string.japan_title),
-                message = stringResource(R.string.japan_description),
                 backgroundColour = colorResource(R.color.quadrant_2_bg),
                 modifier = Modifier.weight(1f),
             )
@@ -112,14 +110,12 @@ fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
             Quadrant(
                 imageRes = R.drawable.flag_spain,
                 title = stringResource(R.string.spain_title),
-                message = stringResource(R.string.spain_description),
                 backgroundColour = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f),
             )
             Quadrant(
                 imageRes = R.drawable.flag_canada,
                 title = stringResource(R.string.canada_title),
-                message = stringResource(R.string.canada_description),
                 backgroundColour = colorResource(R.color.quadrant_4_bg),
                 modifier = Modifier.weight(1f),
             )
@@ -128,7 +124,7 @@ fun QuadrantsScreenFlags(modifier: Modifier = Modifier){
 }
 
 @Composable
-fun Quadrant(title:String, message:String, backgroundColour: Color,imageRes: Int, modifier: Modifier = Modifier) {
+fun Quadrant(title:String, /*message:String,*/ backgroundColour: Color,imageRes: Int, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,

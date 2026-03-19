@@ -1,11 +1,18 @@
 package com.dma.studentapplication
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+
+enum class StudentApplication(@StringRes val title:Int){
+    Home (title = R.string.app_name),
+    Question (title = R.string.question),
+    Summary (title = R.string.summary),
+}
 
 @Composable
 fun StudentApplication() {

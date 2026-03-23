@@ -2,5 +2,5 @@
     <string name="app_name">Student Application</string>
     <string name="home_title">ANDROID TOPICS</string>
     <string name="question">Question</string>
-    <string name="summary">Summary</string>
+    <string name="summary">QUIZ FINISHED!</string>
 </resources>

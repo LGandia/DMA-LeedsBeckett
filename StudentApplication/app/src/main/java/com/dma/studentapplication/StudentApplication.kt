@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-enum class StudentApplication(@StringRes val title:Int){
+enum class StudentAppScreen(@StringRes val title:Int){
     Home (title = R.string.app_name),
     Question (title = R.string.question),
     Summary (title = R.string.summary),

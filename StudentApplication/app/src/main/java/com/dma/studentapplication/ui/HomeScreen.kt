@@ -1,6 +1,7 @@
 package com.dma.studentapplication.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,10 +46,16 @@ fun HomeScreen(
                 ),
                 shape = MaterialTheme.shapes.medium
             ) {
-                Text(
-                    text = topic,
-                    fontSize = 18.sp
-                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Start
+                ) {
+                    Text(
+                        text = topic,
+                        fontSize = 18.sp
+                    )
+                }
             }
         }
     }

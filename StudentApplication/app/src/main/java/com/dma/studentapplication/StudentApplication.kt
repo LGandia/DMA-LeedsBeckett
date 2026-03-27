@@ -47,11 +47,6 @@ fun StudentApplication() {
     )
 
     Scaffold(
-        topBar = {
-            StudentApplicationBar(
-                currentScreen = currentScreen
-            )
-        }
     ) { innerPadding ->
 
         NavHost(

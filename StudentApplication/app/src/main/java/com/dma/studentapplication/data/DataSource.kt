@@ -1,3 +1,10 @@
 package com.dma.studentapplication.data
 
-data class DataSource()
+object DataSource{
+    val topics = listOf(
+        "Activity & Intent",
+        "Jetpack Compose",
+        "Kotlin",
+        "Viewmodel & Room"
+    )
+}

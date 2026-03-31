@@ -29,7 +29,7 @@ fun HomeScreen(
         // Title (matches screenshot)
         Text(
             text = "ANDROID TOPICS",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
@@ -41,7 +41,7 @@ fun HomeScreen(
                     .fillMaxWidth()
                     .padding(vertical = 8.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF8D6E63), // brown
+                    containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White
                 ),
                 shape = MaterialTheme.shapes.medium
@@ -53,7 +53,7 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = topic,
-                        fontSize = 18.sp
+                        style = MaterialTheme.typography.headlineMedium
                     )
                 }
             }

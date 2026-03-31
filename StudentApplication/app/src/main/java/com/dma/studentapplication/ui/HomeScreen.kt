@@ -29,7 +29,7 @@ fun HomeScreen(
         // Title (matches screenshot)
         Text(
             text = "ANDROID TOPICS",
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.displayMedium,
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
@@ -53,7 +53,7 @@ fun HomeScreen(
                 ) {
                     Text(
                         text = topic,
-                        style = MaterialTheme.typography.headlineMedium
+                        style = MaterialTheme.typography.bodyLarge
                     )
                 }
             }

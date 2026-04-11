@@ -14,7 +14,7 @@ import com.dma.studentapplication.data.DataSource
 @Composable
 fun HomeScreen(
     topics: List<String>,
-    onTopicsSelected: (String) -> Unit = {},
+    onTopicsSelected: (String) -> Unit,
     onStartQuizClicked: () -> Unit = {},
     onExitClicked: () -> Unit = {},
     modifier: Modifier = Modifier

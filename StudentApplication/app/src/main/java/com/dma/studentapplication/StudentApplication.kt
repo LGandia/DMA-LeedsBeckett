@@ -16,6 +16,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dma.studentapplication.data.DataSource
 import com.dma.studentapplication.ui.HomeScreen
+import com.dma.studentapplication.ui.QuizRoute
 
 enum class StudentAppScreen(@StringRes val title:Int){
     Home (title = R.string.app_name),
@@ -56,8 +57,15 @@ fun StudentApplication() {
         ) {
             composable(StudentAppScreen.Home.name) {
                 HomeScreen(
-                    topics = DataSource.topics
+                    topics = DataSource.topics,
+                    onTopicsSelected = { topic ->
+                        navController.navigate("${StudentAppScreen.Question.name}/$topic")
+                    }
                 )
+            }
+            composable("${StudentAppScreen.Question.name}/{topic}") { backStack ->
+                val topic = backStack.arguments?.getString("topic")!!
+                QuizRoute(selectedTopic = topic)
             }
         }
     }

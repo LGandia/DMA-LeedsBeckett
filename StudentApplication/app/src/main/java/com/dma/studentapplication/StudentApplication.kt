@@ -43,9 +43,15 @@ fun StudentApplication() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
 
-    val currentScreen = StudentAppScreen.valueOf(
-        backStackEntry?.destination?.route ?: StudentAppScreen.Home.name
-    )
+    val currentRoute = backStackEntry?.destination?.route
+
+    val currentScreen = when {
+        currentRoute == StudentAppScreen.Home.name -> StudentAppScreen.Home
+        currentRoute?.startsWith(StudentAppScreen.Question.name) == true -> StudentAppScreen.Question
+        currentRoute == StudentAppScreen.Summary.name -> StudentAppScreen.Summary
+        else -> StudentAppScreen.Home
+    }
+
 
     Scaffold(
     ) { innerPadding ->

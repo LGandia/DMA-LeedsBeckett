@@ -22,17 +22,18 @@ import com.dma.studentapplication.ui.QuizRoute
 import com.dma.studentapplication.ui.QuizViewModel
 import com.dma.studentapplication.ui.SummaryScreen
 
-enum class StudentAppScreen(@StringRes val title:Int){
-    Home (title = R.string.app_name),
-    Question (title = R.string.question),
-    Summary (title = R.string.summary),
+enum class StudentAppScreen(@StringRes val title: Int) {
+    Home(title = R.string.app_name),
+    Question(title = R.string.question),
+    Summary(title = R.string.summary),
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudentApplicationBar(
     currentScreen: StudentAppScreen,
     modifier: Modifier = Modifier
-){
+) {
     TopAppBar(
         title = {
             Text(text = stringResource(currentScreen.title))
@@ -56,15 +57,16 @@ fun StudentApplication() {
         else -> StudentAppScreen.Home
     }
 
+    val viewModel: QuizViewModel = viewModel()
 
-    Scaffold(
-    ) { innerPadding ->
+    Scaffold { innerPadding ->
 
         NavHost(
             navController = navController,
             startDestination = StudentAppScreen.Home.name,
             modifier = Modifier.padding(innerPadding)
         ) {
+
             composable(StudentAppScreen.Home.name) {
                 HomeScreen(
                     topics = DataSource.topics,
@@ -73,15 +75,17 @@ fun StudentApplication() {
                     }
                 )
             }
+
             composable("${StudentAppScreen.Question.name}/{topic}") { backStack ->
                 val topic = backStack.arguments?.getString("topic")!!
                 QuizRoute(
                     selectedTopic = topic,
-                    navController = navController
+                    navController = navController,
+                    viewModel = viewModel   // shared instance
                 )
             }
+            
             composable(StudentAppScreen.Summary.name) {
-                val viewModel: QuizViewModel = viewModel()
                 val uiState by viewModel.uiState.collectAsState()
 
                 SummaryScreen(

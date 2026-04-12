@@ -22,6 +22,7 @@ class QuizViewModel : ViewModel() {
                 questions = questionList.questions,
                 currentIndex = 0,
                 selectedAnswerIndex = null,
+                score = 0,
                 isFinished = false
             )
         }
@@ -43,12 +44,23 @@ class QuizViewModel : ViewModel() {
     fun nextQuestion() {
         val state = _uiState.value
 
-        if (state.currentIndex + 1 >= state.questions.size) {
-            _uiState.value = state.copy(isFinished = true)
+        val updatedScore =
+            if (state.selectedAnswerIndex == state.currentQuestion?.correctAnswerIndex) {
+                state.score + 1
+            } else state.score
+
+        val nextIndex = state.currentIndex + 1
+
+        if (nextIndex >= 10) {
+            _uiState.value = state.copy(
+                score = updatedScore,
+                isFinished = true
+            )
         } else {
             _uiState.value = state.copy(
-                currentIndex = state.currentIndex + 1,
-                selectedAnswerIndex = null
+                currentIndex = nextIndex,
+                selectedAnswerIndex = null,
+                score = updatedScore
             )
         }
     }

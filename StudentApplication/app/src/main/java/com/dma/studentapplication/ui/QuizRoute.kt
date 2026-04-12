@@ -3,10 +3,13 @@ package com.dma.studentapplication.ui
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.dma.studentapplication.StudentAppScreen
 
 @Composable
 fun QuizRoute(
     selectedTopic: String,
+    navController: NavController,
     viewModel: QuizViewModel = viewModel()
 ) {
     val context = LocalContext.current
@@ -14,6 +17,13 @@ fun QuizRoute(
 
     LaunchedEffect(selectedTopic) {
         viewModel.loadTopic(context, selectedTopic)
+    }
+
+    if (uiState.isFinished) {
+        LaunchedEffect(Unit) {
+            navController.navigate(StudentAppScreen.Summary.name)
+        }
+        return
     }
 
     uiState.currentQuestion?.let { question ->

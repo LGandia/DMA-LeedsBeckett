@@ -7,9 +7,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -17,6 +19,8 @@ import androidx.navigation.compose.rememberNavController
 import com.dma.studentapplication.data.DataSource
 import com.dma.studentapplication.ui.HomeScreen
 import com.dma.studentapplication.ui.QuizRoute
+import com.dma.studentapplication.ui.QuizViewModel
+import com.dma.studentapplication.ui.SummaryScreen
 
 enum class StudentAppScreen(@StringRes val title:Int){
     Home (title = R.string.app_name),
@@ -71,7 +75,24 @@ fun StudentApplication() {
             }
             composable("${StudentAppScreen.Question.name}/{topic}") { backStack ->
                 val topic = backStack.arguments?.getString("topic")!!
-                QuizRoute(selectedTopic = topic)
+                QuizRoute(
+                    selectedTopic = topic,
+                    navController = navController
+                )
+            }
+            composable(StudentAppScreen.Summary.name) {
+                val viewModel: QuizViewModel = viewModel()
+                val uiState by viewModel.uiState.collectAsState()
+
+                SummaryScreen(
+                    score = uiState.score,
+                    onRestart = {
+                        navController.popBackStack(
+                            StudentAppScreen.Home.name,
+                            inclusive = false
+                        )
+                    }
+                )
             }
         }
     }

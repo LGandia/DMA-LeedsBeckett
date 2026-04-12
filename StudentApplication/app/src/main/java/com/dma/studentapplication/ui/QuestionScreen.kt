@@ -27,12 +27,11 @@ fun QuestionScreen(
     ) {
 
         Card(
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
             )
         ) {
             Column(
@@ -57,6 +56,8 @@ fun QuestionScreen(
                         .fillMaxWidth()
                         .padding(bottom = 24.dp)
                 )
+
+                val labels = listOf("A","B","C","D")
 
                 question.options.forEachIndexed { index, option ->
 
@@ -83,6 +84,10 @@ fun QuestionScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.Start
                         ) {
+                            Text(
+                                text = "${labels[index]}. ",
+                                style = MaterialTheme.typography.bodyLarge
+                            )
                             Text(
                                 text = option,
                                 style = MaterialTheme.typography.bodyLarge

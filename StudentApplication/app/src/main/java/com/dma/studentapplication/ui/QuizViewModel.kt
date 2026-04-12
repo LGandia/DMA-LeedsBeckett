@@ -65,4 +65,7 @@ class QuizViewModel : ViewModel() {
             )
         }
     }
+    fun resetQuiz() {
+        _uiState.value = QuizUiState()
+    }
 }

@@ -28,7 +28,14 @@ class QuizViewModel : ViewModel() {
     }
 
     fun selectAnswer(index: Int) {
-        _uiState.value = _uiState.value.copy(
+        val current = _uiState.value
+
+        if (current.selectedAnswerIndex == index) {
+            nextQuestion()
+            return
+        }
+
+        _uiState.value = current.copy(
             selectedAnswerIndex = index
         )
     }

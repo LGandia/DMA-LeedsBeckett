@@ -17,9 +17,10 @@ class QuizViewModel : ViewModel() {
         viewModelScope.launch {
             val file = DataSource.mapTopicToFile(topic)
             val questionList = DataSource.loadQuestions(context, file)
+            val selectedQuestions = questionList.questions.shuffled().take(10)
 
             _uiState.value = QuizUiState(
-                questions = questionList.questions,
+                questions = selectedQuestions,
                 currentIndex = 0,
                 selectedAnswerIndex = null,
                 score = 0,

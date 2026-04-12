@@ -6,6 +6,7 @@ data class QuizUiState(
     val questions: List<Question> = emptyList(),
     val currentIndex: Int = 0,
     val selectedAnswerIndex: Int? = null,
+    val score: Int = 0,
     val isFinished: Boolean = false
 ) {
     val currentQuestion: Question?

@@ -15,9 +15,9 @@ PLEASE COMMIT TO THE MAIN BRANCH
 ### Student Application ###
 (Please note that all these screens are not required - please add/remove as applicable)
 
-|   **Application Screen 1 ${\color{green}-- todo}$**   |   **Application Screen 2 ${\color{green}-- todo}$**    | **Application Screen 3 ${\color{green}-- todo}$**   |
-|:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 1](./images/placeholder.jpg) | ![application part 2](./images/placeholder.jpg) |  ![application part 3](./images/placeholder.jpg) |
+|        **Application Screen 1 ${\color{blue}-- completed}$**         |          **Application Screen 2 ${\color{blue}-- completed}$**           |          **Application Screen 3 ${\color{blue}-- completed}$**          |
+|:--------------------------------------------------------------------:|:------------------------------------------------------------------------:|:-----------------------------------------------------------------------:|
+| ![application part 1](./images/my-studentapplication-homescreen.png) | ![application part 2](./images/my-studentapplication-questionscreen.png) | ![application part 3](./images/my-studentapplication-summaryscreen.png) |
 
 
 |   **Application Screen 4 ${\color{green}-- todo}$** |   **Application Screen 5 ${\color{green}-- todo}$**   |   **Application Screen 6 ${\color{green}-- todo}$**    |

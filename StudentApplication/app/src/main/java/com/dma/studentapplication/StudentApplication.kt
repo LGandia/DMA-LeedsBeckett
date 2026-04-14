@@ -90,6 +90,8 @@ fun StudentApplication() {
 
                 SummaryScreen(
                     score = uiState.score,
+                    questions = uiState.questions,
+                    userAnswers = uiState.userAnswers,
                     onRestart = {
                         viewModel.resetQuiz()
                         navController.popBackStack(

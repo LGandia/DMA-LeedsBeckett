@@ -2,6 +2,8 @@ package com.dma.studentapplication.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,53 +44,59 @@ fun SummaryScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        questions.forEachIndexed { index, question ->
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            verticalArrangement = Arrangement.Top
+        ) {
+            itemsIndexed(questions) { index, question ->
 
-            val userAnswer = userAnswers.getOrNull(index)
-            val correctAnswer = question.correctAnswerIndex
-            val isCorrect = userAnswer == correctAnswer
+                val userAnswer = userAnswers.getOrNull(index)
+                val correctAnswer = question.correctAnswerIndex
+                val isCorrect = userAnswer == correctAnswer
 
-            val bgColor =
-                if (isCorrect) MaterialTheme.colorScheme.tertiaryContainer
-                else MaterialTheme.colorScheme.errorContainer
+                val bgColor =
+                    if (isCorrect) MaterialTheme.colorScheme.tertiaryContainer
+                    else MaterialTheme.colorScheme.errorContainer
 
-            val textColor =
-                if (isCorrect) MaterialTheme.colorScheme.onTertiaryContainer
-                else MaterialTheme.colorScheme.onErrorContainer
+                val textColor =
+                    if (isCorrect) MaterialTheme.colorScheme.onTertiaryContainer
+                    else MaterialTheme.colorScheme.onErrorContainer
 
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 6.dp),
-                colors = CardDefaults.cardColors(containerColor = bgColor)
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    colors = CardDefaults.cardColors(containerColor = bgColor)
+                ) {
+                    Column(modifier = Modifier.padding(16.dp)) {
 
-                    Text(
-                        text = question.questionText,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = textColor
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = "Your Answer: ${question.options[userAnswer ?: 0]}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = textColor
-                    )
-
-                    if (!isCorrect) {
                         Text(
-                            text = "Correct Answer: ${question.options[correctAnswer]}",
+                            text = question.questionText,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = textColor
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = "Your Answer: ${question.options[userAnswer ?: 0]}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = textColor
                         )
+
+                        if (!isCorrect) {
+                            Text(
+                                text = "Correct Answer: ${question.options[correctAnswer]}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = textColor
+                            )
+                        }
                     }
                 }
             }
         }
-
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = onRestart) {

@@ -7,7 +7,8 @@ data class QuizUiState(
     val currentIndex: Int = 0,
     val selectedAnswerIndex: Int? = null,
     val score: Int = 0,
-    val isFinished: Boolean = false
+    val isFinished: Boolean = false,
+    val userAnswers: MutableList<Int?> = mutableListOf()
 ) {
     val currentQuestion: Question?
         get() = questions.getOrNull(currentIndex)

@@ -8,9 +8,7 @@ plugins {
 
 android {
     namespace = "com.dma.studentapplication"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.dma.studentapplication"

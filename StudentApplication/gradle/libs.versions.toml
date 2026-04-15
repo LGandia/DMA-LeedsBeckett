@@ -12,8 +12,8 @@ kotlinSerialization = "2.3.0"
 navigationCompose = "2.9.7"
 material3 = "1.4.0"
 foundation = "1.10.6"
-room = "2.6.1"
-ksp = "2.0.21-1.0.28"
+room = "2.8.4"
+ksp = "2.3.0"
 
 [libraries]
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }

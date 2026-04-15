@@ -7,23 +7,26 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [QuizHistoryEntity::class, QuizAnswerEntity::class],
-    version = 1
+    version = 1,
+    exportSchema = false
 )
 abstract class QuizDatabase : RoomDatabase() {
 
-    abstract fun quizHistoryDao(): QuizHistoryDao
+    abstract fun historyDao(): QuizHistoryDao
 
     companion object {
         @Volatile
         private var INSTANCE: QuizDatabase? = null
 
-        fun getDatabase(context: Context): QuizDatabase {
+        fun getInstance(context: Context): QuizDatabase {
             return INSTANCE ?: synchronized(this) {
-                Room.databaseBuilder(
+                val instance = Room.databaseBuilder(
                     context.applicationContext,
                     QuizDatabase::class.java,
-                    "quiz_db"
-                ).build().also { INSTANCE = it }
+                    "quiz_history.db"
+                ).build()
+                INSTANCE = instance
+                instance
             }
         }
     }

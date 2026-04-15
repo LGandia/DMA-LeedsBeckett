@@ -3,38 +3,63 @@ package com.dma.studentapplication.ui.history
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.data.history.QuizAnswerEntity
+import java.text.SimpleDateFormat
+import java.util.*
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryDetailScreen(
     viewModel: HistoryViewModel,
-    historyId: Long
+    historyId: Long,
+    onBack: () -> Unit
 ) {
     val answers by viewModel.historyDetail.collectAsState()
+    val historyList by viewModel.historyList.collectAsState()
+    val historyEntry = historyList.find { it.id.toLong() == historyId }
+
+    val dateFormat = remember { SimpleDateFormat("dd MMM yyyy", Locale.getDefault()) }
 
     LaunchedEffect(historyId) {
         viewModel.loadHistoryDetail(historyId)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-    ) {
-
-        Text(
-            text = "TEST DETAILS",
-            style = MaterialTheme.typography.displayMedium
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    if (historyEntry != null) {
+                        val dateString = dateFormat.format(Date(historyEntry.dateTaken)).uppercase()
+                        Text(
+                            text = "${historyEntry.topic.uppercase()} - ${historyEntry.score}/10 - $dateString",
+                            style = MaterialTheme.typography.headlineSmall
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Back",
+                            tint = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+            )
+        }
+    ) { innerPadding ->
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.Top
         ) {
             items(answers) { answer ->
@@ -75,16 +100,16 @@ private fun AnswerCard(answer: QuizAnswerEntity) {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Your Answer: ${answer.userAnswerIndex}",
+                text = "Correct: ${answer.correctAnswerIndex}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = textColor
             )
 
             if (!isCorrect) {
                 Text(
-                    text = "Correct Answer: ${answer.correctAnswerIndex}",
+                    text = "Your Answer: ${answer.userAnswerIndex}",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = textColor
+                    color = MaterialTheme.colorScheme.error
                 )
             }
         }

@@ -11,38 +11,48 @@ import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.data.history.QuizHistoryEntity
 import java.text.SimpleDateFormat
 import java.util.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HistoryScreen(
     viewModel: HistoryViewModel,
-    onHistorySelected: (Long) -> Unit
+    onHistorySelected: (Long) -> Unit,
+    onBack: () -> Unit
 ) {
     val historyList by viewModel.filteredHistory.collectAsState()
     val selectedTopic by viewModel.selectedTopic.collectAsState()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
-    ) {
-
-        Text(
-            text = "QUIZ HISTORY",
-            style = MaterialTheme.typography.displayMedium
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        TopicFilterDropdown(
-            selected = selectedTopic,
-            allHistory = viewModel.historyList.collectAsState().value,
-            onSelect = { viewModel.filterByTopic(it) }
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Quiz History") },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                },
+                actions = {
+                    TopicFilterDropdown(
+                        selected = selectedTopic,
+                        allHistory = viewModel.historyList.collectAsState().value,
+                        onSelect = { viewModel.filterByTopic(it) }
+                    )
+                }
+            )
+        }
+    ) { innerPadding ->
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp),
             verticalArrangement = Arrangement.Top
         ) {
             items(historyList) { item ->
@@ -67,8 +77,8 @@ private fun TopicFilterDropdown(
     val topics = listOf("All") + allHistory.map { it.topic }.distinct()
 
     Box {
-        OutlinedButton(onClick = { expanded = true }) {
-            Text("Filter: $selected")
+        TextButton(onClick = { expanded = true }) {
+            Text(selected)
         }
 
         DropdownMenu(
@@ -87,6 +97,7 @@ private fun TopicFilterDropdown(
         }
     }
 }
+
 
 @Composable
 private fun HistoryListItem(

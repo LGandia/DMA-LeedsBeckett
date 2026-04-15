@@ -21,6 +21,7 @@ fun QuizRoute(
 
     if (uiState.isFinished) {
         LaunchedEffect(Unit) {
+            viewModel.saveQuizResult(selectedTopic)
             navController.navigate(StudentAppScreen.Summary.name)
         }
         return

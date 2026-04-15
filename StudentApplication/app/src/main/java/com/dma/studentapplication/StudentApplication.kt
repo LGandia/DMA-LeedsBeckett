@@ -104,7 +104,6 @@ fun StudentApplication() {
                 )
             }
 
-            // SUMMARY
             composable(StudentAppScreen.Summary.name) {
                 val uiState by quizViewModel.uiState.collectAsState()
 
@@ -127,7 +126,8 @@ fun StudentApplication() {
                     viewModel = historyViewModel,
                     onHistorySelected = { historyId ->
                         navController.navigate("historyDetail/$historyId")
-                    }
+                    },
+                    onBack = { navController.popBackStack() }
                 )
             }
 
@@ -135,7 +135,8 @@ fun StudentApplication() {
                 val id = backStack.arguments?.getString("historyId")?.toLong() ?: 0L
                 HistoryDetailScreen(
                     viewModel = historyViewModel,
-                    historyId = id
+                    historyId = id,
+                    onBack = { navController.popBackStack() }
                 )
             }
         }

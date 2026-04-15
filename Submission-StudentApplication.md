@@ -40,7 +40,6 @@ Remember to include how AI has supported your development and understanding if a
 Please limit the wordcount to a maximum of 3000 words
 
 Include a bibliography if appropriate - this is excluded from a word count
-# Reflective Report
 
 ## Introduction
 This reflective report documents the development of the Student Android Application using Android Studio, Kotlin, Material 3 theming, Jetpack Compose (including layouts, LazyLists, and Navigation), version control, JSON serialization, Room ORM, and ViewModel architecture, outlining the project’s lifecycle, the technical decisions behind its UI structure and design patterns, and the challenges encountered throughout incremental development as new layers such as navigation, state management, persistence, and UI polish, were introduced.

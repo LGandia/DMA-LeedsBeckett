@@ -20,9 +20,9 @@ PLEASE COMMIT TO THE MAIN BRANCH
 | ![application part 1](./images/my-studentapplication-homescreen.png) | ![application part 2](./images/my-studentapplication-questionscreen.png) | ![application part 3](./images/my-studentapplication-summaryscreen.png) |
 
 
-|   **Application Screen 4 ${\color{green}-- todo}$** |   **Application Screen 5 ${\color{green}-- todo}$**   |   **Application Screen 6 ${\color{green}-- todo}$**    |
-|:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/placeholder.jpg) | ![application part 5](./images/placeholder.jpg) | ![application part 6](./images/placeholder.jpg) |
+|        **Application Screen 4 ${\color{blue}-- completed}$**         |              **Application Screen 5 ${\color{blue}-- completed}$**              |       **Application Screen 6 ${\color{blue}-- completed}$**       |             **Application Screen 7 ${\color{blue}-- completed}$** |
+|:--------------------------------------------------------------------:|:-------------------------------------------------------------------------------:|:-----------------------------------------------------------------:|------------------------------------------------------------------:|
+| ![application part 4](./images/my-studentapplication-extension1.png) | ![application part 5](./images/my-studentapplication-extension2-homescreen.png) | ![application part 6](./images/my-studentapplication-screen4.png) | ![application part 6](./images/my-studentapplication-screen5.png) |
 
 
 ---

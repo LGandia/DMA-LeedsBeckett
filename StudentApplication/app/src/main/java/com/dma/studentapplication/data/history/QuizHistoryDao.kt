@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 interface QuizHistoryDao {
 
     @Insert
-    suspend fun insertQuiz(history: QuizHistoryEntity): Long
+    suspend fun insertHistory(history: QuizHistoryEntity): Long
 
     @Insert
     suspend fun insertAnswers(answers: List<QuizAnswerEntity>)
@@ -21,5 +21,5 @@ interface QuizHistoryDao {
     fun getHistoryByTopic(topic: String): Flow<List<QuizHistoryEntity>>
 
     @Query("SELECT * FROM quiz_answers WHERE quizId = :quizId")
-    suspend fun getAnswersForQuiz(quizId: Int): List<QuizAnswerEntity>
+    suspend fun getAnswersForHistory(quizId: Long): List<QuizAnswerEntity>
 }

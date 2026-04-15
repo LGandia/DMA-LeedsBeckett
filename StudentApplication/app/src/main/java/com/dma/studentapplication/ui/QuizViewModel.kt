@@ -4,11 +4,15 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dma.studentapplication.data.DataSource
+import com.dma.studentapplication.data.history.QuizAnswerEntity
+import com.dma.studentapplication.data.history.QuizHistoryDao
+import com.dma.studentapplication.data.history.QuizHistoryEntity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class QuizViewModel : ViewModel() {
+class QuizViewModel (private val historyDao: QuizHistoryDao) : ViewModel() {
 
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState
@@ -71,6 +75,34 @@ class QuizViewModel : ViewModel() {
             )
         }
     }
+
+    fun saveQuizResult(topic: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+
+            val history = QuizHistoryEntity(
+                topic = topic,
+                score = uiState.value.score,
+                dateTaken = System.currentTimeMillis()
+            )
+
+            val historyId = historyDao.insertHistory(history).toInt()
+
+            val answerEntities = uiState.value.questions.mapIndexed { index, question ->
+
+                val userAnswerIndex = uiState.value.userAnswers[index]
+                val correctIndex = question.correctAnswerIndex
+
+                QuizAnswerEntity(
+                    quizId = historyId,
+                    questionText = question.questionText,
+                    userAnswerIndex = userAnswerIndex,
+                    correctAnswerIndex = correctIndex
+                )
+            }
+            historyDao.insertAnswers(answerEntities)
+        }
+    }
+
     fun resetQuiz() {
         _uiState.value = QuizUiState()
     }

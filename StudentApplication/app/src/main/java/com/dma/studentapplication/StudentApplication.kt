@@ -17,10 +17,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.dma.studentapplication.data.DataSource
+import com.dma.studentapplication.data.history.QuizDatabase
 import com.dma.studentapplication.ui.HomeScreen
 import com.dma.studentapplication.ui.QuizRoute
 import com.dma.studentapplication.ui.QuizViewModel
 import com.dma.studentapplication.ui.SummaryScreen
+import com.dma.studentapplication.ui.history.HistoryDetailScreen
+import com.dma.studentapplication.ui.history.HistoryScreen
+import com.dma.studentapplication.ui.history.HistoryViewModel
 
 enum class StudentAppScreen(@StringRes val title: Int) {
     Home(title = R.string.app_name),
@@ -54,10 +58,22 @@ fun StudentApplication() {
         currentRoute == StudentAppScreen.Home.name -> StudentAppScreen.Home
         currentRoute?.startsWith(StudentAppScreen.Question.name) == true -> StudentAppScreen.Question
         currentRoute == StudentAppScreen.Summary.name -> StudentAppScreen.Summary
+        currentRoute == "history" -> StudentAppScreen.Home
+        currentRoute?.startsWith("historyDetail") == true -> StudentAppScreen.Home
         else -> StudentAppScreen.Home
     }
 
-    val viewModel: QuizViewModel = viewModel()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val database = QuizDatabase.getInstance(context)
+    val historyDao = database.historyDao()
+
+    val quizViewModel: QuizViewModel = viewModel(
+        factory = QuizViewModelFactory(historyDao)
+    )
+
+    val historyViewModel: HistoryViewModel = viewModel(
+        factory = HistoryViewModelFactory(historyDao)
+    )
 
     Scaffold { innerPadding ->
 
@@ -72,6 +88,9 @@ fun StudentApplication() {
                     topics = DataSource.topics,
                     onTopicsSelected = { topic ->
                         navController.navigate("${StudentAppScreen.Question.name}/$topic")
+                    },
+                    onHistoryClicked = {
+                        navController.navigate("history")
                     }
                 )
             }
@@ -81,24 +100,42 @@ fun StudentApplication() {
                 QuizRoute(
                     selectedTopic = topic,
                     navController = navController,
-                    viewModel = viewModel   // shared instance
+                    viewModel = quizViewModel
                 )
             }
-            
+
+            // SUMMARY
             composable(StudentAppScreen.Summary.name) {
-                val uiState by viewModel.uiState.collectAsState()
+                val uiState by quizViewModel.uiState.collectAsState()
 
                 SummaryScreen(
                     score = uiState.score,
                     questions = uiState.questions,
                     userAnswers = uiState.userAnswers,
                     onRestart = {
-                        viewModel.resetQuiz()
+                        quizViewModel.resetQuiz()
                         navController.popBackStack(
                             StudentAppScreen.Home.name,
-                            inclusive = false,
+                            inclusive = false
                         )
                     }
+                )
+            }
+
+            composable("history") {
+                HistoryScreen(
+                    viewModel = historyViewModel,
+                    onHistorySelected = { historyId ->
+                        navController.navigate("historyDetail/$historyId")
+                    }
+                )
+            }
+
+            composable("historyDetail/{historyId}") { backStack ->
+                val id = backStack.arguments?.getString("historyId")?.toLong() ?: 0L
+                HistoryDetailScreen(
+                    viewModel = historyViewModel,
+                    historyId = id
                 )
             }
         }

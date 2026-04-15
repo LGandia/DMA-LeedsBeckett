@@ -19,6 +19,6 @@ data class QuizAnswerEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val quizId: Int,
     val questionText: String,
-    val userAnswerIndex: Int,
+    val userAnswerIndex: Int?,
     val correctAnswerIndex: Int
 )
